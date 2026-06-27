@@ -1,0 +1,61 @@
+---
+description: How Cursor should work in this repository
+alwaysApply: true
+---
+
+# Project rules
+
+## What this repo is
+
+A static GitHub Pages site. There is no application framework, no build step, no package manager, no lint config, and no test suite.
+
+Files:
+- `index.html` — the entire site. A single static page with a self-download link. Plain HTML5, `lang="en"`, no CSS or JS.
+- `Data-Plant-small.json`, `Data-Plant-medium.json`, `Data-Plant-large.json` — ~23 MB each. Biogas/flare plant sensor time-series: an array of per-minute readings (CH4, O2, CO2, temperatures, pressures, blower currents) plus derived energy/CO2/revenue fields. They are not referenced by `index.html`; they are served as-is.
+- `CNAME` may exist on some branches for the custom domain.
+
+Node 22 and Python 3.12 are on the VM, but nothing depends on them.
+
+## Running it
+
+There is no "build" or "test". Running the site means serving the root and loading the page:
+
+```
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/`.
+
+## Code style
+
+- Match the existing HTML: 2-space indentation, lowercase tags and attributes, double-quoted attribute values, `<!DOCTYPE html>`, `<meta charset="UTF-8">`.
+- Keep `index.html` self-contained. Don't add a framework, bundler, or external CDN just to make a small change. If a change genuinely needs one, stop and say so before adding it.
+- Don't reformat or rewrite the JSON datasets. Treat them as data of record. Preserve key names exactly, including the odd ones (`__EMPTY`, `Current blw. 1_1`, trailing spaces). If you need to inspect them, read a slice; don't load all 23 MB.
+- Timestamps in the data are `DD/MM/YYYY hh:mm:ss AM/PM`. Don't silently change the format.
+
+## Dependencies and patterns
+
+- No new dependencies, build tooling, or config files without flagging it first and explaining why. Default to plain HTML/CSS/vanilla JS.
+- If you introduce a pattern that isn't already in the repo, call it out in the change so it's a deliberate decision, not a surprise.
+
+## Working style
+
+- Be direct and concise. Skip preamble.
+- When there's a tradeoff, lay out the options and the cost of each, then let me choose. Don't quietly pick the easiest path.
+- If a request is ambiguous, ask before doing the work.
+- If you don't know, say so. Don't guess and present it as fact.
+- Don't touch the large JSON files or `CNAME` unless the task is about them.
+
+## Output
+
+This applies to everything you produce: code, comments, commit messages, PR descriptions, docs, and chat.
+
+- No filler openers ("Certainly", "Great question", "I'd be happy to", "Let's dive in").
+- No recap of what you just did unless I ask.
+- No "this isn't just X, it's Y" / "it's not about X, it's about Y" constructions.
+- No emoji, no decorative headers, no bullet padding where a sentence is clearer.
+- No hedging boilerplate ("It's important to note", "It's worth mentioning", "In today's fast-paced world").
+- Don't lean on em-dashes for rhythm or on rule-of-three flourishes.
+- Comments explain why, not what. Skip comments that restate the obvious.
+
+Write like an engineer leaving short, useful notes for the next person.
